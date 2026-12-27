@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <!-- It would list what AppleCat has already. -->
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- AppleCat has its core already, so it stays out of the package. -->
+    <ProjectReference Include="../applecat.core/src/AppleCat.Core/AppleCat.Core.csproj" Private="false" ExcludeAssets="runtime" />
+    <None Include="package.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

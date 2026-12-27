@@ -1,0 +1,4 @@
+<Project>
+  <!-- Leaves out the files of libraries that AppleCat's core has, as the core does itself. -->
+  <Import Project="applecat.core/Directory.Build.targets" Condition="Exists('applecat.core/Directory.Build.targets')" />
+</Project>
