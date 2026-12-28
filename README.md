@@ -37,6 +37,8 @@ The example adds `/greeting ann`, a setting for what that says, **Greet** in the
 - **A key for a site** comes from `AddKey`. Your command then has `signin` and `signout`. Never ask for a password.
 - **`needs`** is the oldest AppleCat that it works with. The guide says what came with which `API` number.
 - Raise `version` with every change, and say what is new in `changes` and in `CHANGELOG.md`. People see it before they update.
+- **Keep the names** of settings, variables and commands. People have them saved, and an update doesn't change that. [Changes that break things](https://github.com/CatsAreCool710/applecat-plugins/blob/dev/CONTRIBUTING.md#changes-that-break-things) tells what to do instead.
+- **Try an update** over the version that people have, with settings changed there.
 - `tools/core.txt` names the commit of [AppleCat's core](https://github.com/CatsAreCool710/applecat.core) that your plugin is built with. Put a newer one there when you want something new from it.
 
 ## Passing it on
