@@ -1,4 +1,3 @@
-using System.Globalization;
 using AppleCat.Core;
 using AppleCat.Core.Extensions;
 using AppleCat.Irc.Session;
@@ -25,20 +24,22 @@ public sealed class Plugin : IPlugin
         var watches = new ExtensionSetting("watches", "Tell me who joins", "off") { Kind = ExtensionSettingKind.Switch };
         applecat.AddConversationSetting(watches, where => where.Kind == ConversationKind.Channel);
 
-        // A variable, for messages, aliases and scripts. Any thread can ask for it.
-        applecat.AddVariable("greeted", "how many people you have greeted", () => _count.ToString(CultureInfo.CurrentCulture));
+        // A variable, for messages, aliases and scripts: $myplugin.greeted. Any thread can ask for it.
+        applecat.AddVariable("greeted", "how many people you have greeted", () => Phrases.Count(_count, "person", "people"));
 
         // A command. Its result says whether it could be done.
-        applecat.AddCommand("greeting", "NICK", "Greets someone in this conversation", call =>
+        applecat.AddCommand("greeting", "NICK", "Greets someone in this conversation", async call =>
         {
             if (call.Rest.Length == 0)
             {
                 call.App.Announcer.Answer("Usage: /greeting NICK");
-                return Task.FromResult(false);
+                return false;
             }
 
-            _count++;
-            return call.TellAsync($"{words()} {call.Rest}");
+            // Not from a server's window, where nobody would get it.
+            var isSent = await call.TellAsync($"{words()} {call.Rest}") && call.Conversation.IsTalk;
+            _count += isSent ? 1 : 0;
+            return isSent;
         });
 
         // Something in the menu of a nick.

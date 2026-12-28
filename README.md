@@ -15,7 +15,7 @@ You need git and the .NET 11 SDK.
    tools/rename.sh CatFacts
    ```
 
-3. Say what it does in `package.json`: `about`, `author` and `license`. Change this page too.
+3. Say what it does in `package.json`: `about`, `author` and `license`. Change `README.md` and `CHANGELOG.md` beside it, and this page too. Every plugin that others get needs its own.
 
 ## Trying it
 
@@ -32,7 +32,12 @@ The example adds `/greeting ann`, a setting for what that says, **Greet** in the
 [AppleCat's guide](https://github.com/CatsAreCool710/applecat.core/blob/dev/docs/scripting.md#plugins) has what a plugin can do. Settings, lists, pages and questions come from AppleCat, so they work with a screen reader and look right on every system without more work.
 
 - Code for one system goes behind `OperatingSystem.IsWindows()` and the like. If the plugin only works on some, name them in `package.json`: `"systems": ["windows"]`.
-- Raise `version` with every change, and say what is new in `changes`. People see it before they update.
+- **Variables** have the name of the plugin in front, such as `$myplugin.greeted`, so that no two plugins have the same. `VariableSpace` sets another name.
+- **Counts, times and units** come from `Phrases` and `Units`, which say them as AppleCat does.
+- **A key for a site** comes from `AddKey`. Your command then has `signin` and `signout`. Never ask for a password.
+- **`needs`** is the oldest AppleCat that it works with. The guide says what came with which `API` number.
+- Raise `version` with every change, and say what is new in `changes` and in `CHANGELOG.md`. People see it before they update.
+- `tools/core.txt` names the commit of [AppleCat's core](https://github.com/CatsAreCool710/applecat.core) that your plugin is built with. Put a newer one there when you want something new from it.
 
 ## Passing it on
 
