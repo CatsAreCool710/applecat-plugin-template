@@ -35,6 +35,7 @@ The example adds `/greeting ann`, a setting for what that says, **Greet** in the
 - **Variables** have the name of the plugin in front, such as `$myplugin.greeted`, so that no two plugins have the same. `VariableSpace` sets another name.
 - **Counts, times and units** come from `Phrases` and `Units`, which say them as AppleCat does.
 - **A key for a site** comes from `AddKey`. Your command then has `signin` and `signout`. Never ask for a password.
+- **`apps`** says that it works in the desktop version of AppleCat, `gui`, and in the one for terminals, `cli`. Leave one out when it makes no sense there.
 - **`needs`** is the oldest AppleCat that it works with. The guide says what came with which `API` number.
 - Raise `version` with every change, and say what is new in `changes` and in `CHANGELOG.md`. People see it before they update.
 - **Keep the names** of settings, variables and commands. People have them saved, and an update doesn't change that. [Changes that break things](https://github.com/CatsAreCool710/applecat-plugins/blob/dev/CONTRIBUTING.md#changes-that-break-things) tells what to do instead.
