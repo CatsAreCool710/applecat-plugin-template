@@ -16,7 +16,8 @@ if [ ${#name} -gt 64 ]; then
     exit 1
 fi
 case "$(printf %s "$name" | tr '[:upper:]' '[:lower:]')" in
-    data | con | prn | aux | nul | com[0-9] | lpt[0-9] | applecat)
+    # The last ones are folders of this repository. Packages go to artifacts, which git leaves out.
+    data | con | prn | aux | nul | com[0-9] | lpt[0-9] | applecat | artifacts | bin | obj | tools)
         echo "Something else is called $name already. Choose another name." >&2
         exit 1
         ;;

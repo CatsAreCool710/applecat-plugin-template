@@ -15,7 +15,8 @@ public sealed class Plugin : IPlugin
     public void Start(Extension applecat)
     {
         ArgumentNullException.ThrowIfNull(applecat);
-        applecat.Title = "My plugin";
+
+        // AppleCat calls it by its name. Set applecat.Title when people should see another one.
 
         // A setting. It has a place in AppleCat's settings, and /set changes it too.
         var words = applecat.AddSetting(new ExtensionSetting("words", "What /greeting says before the nick", "Hello"));
@@ -30,14 +31,21 @@ public sealed class Plugin : IPlugin
         // A command. Its result says whether it could be done.
         applecat.AddCommand("greeting", "NICK", "Greets someone in this conversation", async call =>
         {
-            if (call.Rest.Length == 0)
+            // One nick. With an option such as -me, TellAsync would show the greeting only to you.
+            if (call.Rest.Length == 0 || call.Rest[0] == '-' || call.Rest.Any(char.IsWhiteSpace))
             {
                 call.App.Announcer.Answer("Usage: /greeting NICK");
                 return false;
             }
 
-            // Not from a server's window, where nobody would get it.
-            var isSent = await call.TellAsync($"{words()} {call.Rest}") && call.Conversation.IsTalk;
+            // In a server's window, nobody would get it.
+            if (!call.Conversation.IsTalk)
+            {
+                call.App.Announcer.Answer("There is nobody here to greet");
+                return false;
+            }
+
+            var isSent = await call.TellAsync($"{words()} {call.Rest}");
             _count += isSent ? 1 : 0;
             return isSent;
         });
@@ -49,10 +57,10 @@ public sealed class Plugin : IPlugin
             IsFor = target => target.Conversation is not null && target.Nick.Length > 0,
         });
 
-        // An event. Return it as it is, or changed.
+        // An event. Return it as it is, or changed. Old ones come again with the history, and aren't news.
         applecat.OnEvent<JoinedEvent>((network, joined) =>
         {
-            if (!joined.IsSelf && network.Find(joined.Channel) is { } channel && applecat.Read(watches, channel) == "on")
+            if (!joined.IsSelf && !joined.IsHistory && network.Find(joined.Channel) is { } channel && applecat.Read(watches, channel) == "on")
             {
                 applecat.App.Announcer.Hint($"{joined.User.Nick} joined {channel.Name}");
             }
