@@ -29,7 +29,7 @@ The example adds `/greeting ann`, a setting for what that says, **Greet** in the
 
 ## Writing it
 
-[AppleCat's guide](https://github.com/CatsAreCool710/applecat.core/blob/dev/docs/scripting.md#plugins) has what a plugin can do. Settings, lists, pages and questions come from AppleCat, so they work with a screen reader and look right on every system without more work.
+[Writing a plugin](https://github.com/CatsAreCool710/applecat.core/blob/dev/docs/plugins.md) has what a plugin can do, when a script is better, and what goes wrong most often. Settings, lists, pages and questions come from AppleCat, so they work with a screen reader and look right on every system without more work.
 
 - Code for one system goes behind `OperatingSystem.IsWindows()` and the like. If the plugin only works on some, name them in `package.json`: `"systems": ["windows"]`.
 - **Variables** have the name of the plugin in front, such as `$myplugin.greeted`, so that no two plugins have the same. `VariableSpace` sets another name.
