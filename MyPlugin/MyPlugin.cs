@@ -18,6 +18,19 @@ public sealed class Plugin : IPlugin
 
         // AppleCat calls it by its name. Set applecat.Title when people should see another one.
 
+        // What /help plugin MyPlugin tells, beside the commands, settings and variables, which it knows by itself.
+        applecat.Help = """
+            Everyone in the channel sees the greeting.
+            - `/greeting ann`: greets ann here
+            - `/set MyPlugin.words Good morning,`: other words before the nick
+
+            ## /greeting
+            - `/greeting ann`: greets ann here
+
+            ## words
+            - `/set MyPlugin.words Hi`: greets with Hi
+            """;
+
         // A setting. It has a place in AppleCat's settings, and /set changes it too.
         var words = applecat.AddSetting(new ExtensionSetting("words", "What /greeting says before the nick", "Hello"));
 
