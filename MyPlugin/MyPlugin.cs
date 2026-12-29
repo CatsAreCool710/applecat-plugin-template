@@ -29,7 +29,7 @@ public sealed class Plugin : IPlugin
         applecat.AddVariable("greeted", "how many people you have greeted", () => Phrases.Count(_count, "person", "people"));
 
         // A command. Its result says whether it could be done.
-        applecat.AddCommand("greeting", "NICK", "Greets someone in this conversation", async call =>
+        applecat.AddCommand("greeting", "NICK", "Greets someone in this buffer", async call =>
         {
             // One nick. With an option such as -me, TellAsync would show the greeting only to you.
             if (call.Rest.Length == 0 || call.Rest[0] == '-' || call.Rest.Any(char.IsWhiteSpace))

@@ -4,7 +4,7 @@ Greets people with `/greeting ann`, and counts how many.
 
 ## Commands
 
-- `/greeting NICK`: greets someone in this conversation, where everyone sees it. The menu of a nick has it too.
+- `/greeting NICK`: greets someone in this buffer, where everyone sees it. The menu of a nick has it too.
 
 ## Settings
 
