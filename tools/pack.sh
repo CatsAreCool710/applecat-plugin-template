@@ -33,7 +33,9 @@ git -C applecat.core submodule update --quiet --init --recursive --depth 1
 
 rm -rf artifacts/packages artifacts/plugins
 tool=applecat.core/tools/AppleCat.Pack
-dotnet build $tool --configuration Release --verbosity quiet --nologo
+# Exactly the packages that the core names, by their content too.
+dotnet restore $tool --locked-mode --verbosity quiet
+dotnet build $tool --configuration Release --no-restore --verbosity quiet --nologo
 for plugin in */*.csproj; do
     name=$(basename "$plugin" .csproj)
     dotnet publish "$plugin" --configuration Release --output "artifacts/plugins/$name" -p:DebugType=none --verbosity quiet --nologo
