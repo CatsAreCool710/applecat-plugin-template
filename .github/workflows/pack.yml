@@ -20,6 +20,27 @@ jobs:
         with:
           dotnet-version: 11.0.x
       - run: tools/pack.sh
+      - name: Check the names of plugins
+        if: hashFiles('MyPlugin/MyPlugin.csproj') != ''
+        run: |
+          trial=$(mktemp -d)
+          git archive HEAD | tar -x -C "$trial"
+          cp -R applecat.core "$trial/"
+          cd "$trial"
+          set -eu
+          for name in artifacts Artifacts bin tools; do
+              if answer=$(tools/rename.sh "$name" 2>&1); then
+                  echo "The plugin took the name $name."
+                  exit 1
+              fi
+              case "$answer" in
+                  *"Something else is called $name already."*) ;;
+                  *) echo "$answer"; exit 1 ;;
+              esac
+          done
+          tools/rename.sh CatFacts
+          tools/pack.sh
+          test -f artifacts/packages/CatFacts.applecat
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: packages
